@@ -15,8 +15,10 @@
  */
 class Solution {
     private int sol = 0;
+    
 
     public int diameterOfBinaryTree(TreeNode root){
+        
         if(root == null){
             return 0;
         }

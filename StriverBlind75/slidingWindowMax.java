@@ -1,0 +1,22 @@
+// TLE 
+class Solution {
+    public int[] maxSlidingWindow(int[] arr, int k) {
+        int n = arr.length;
+        int left = 0;
+        int index = 0;
+        int[] b = new int[n - k + 1];            
+
+        for (int right = k - 1; right < n; right++) {  
+            int max = arr[left];
+            for (int i = left; i <= right; i++) {      
+                if (arr[i] > max) {
+                    max = arr[i];
+                }
+            }
+            b[index] = max;
+            index++;
+            left++;
+        }
+        return b;
+    }
+}

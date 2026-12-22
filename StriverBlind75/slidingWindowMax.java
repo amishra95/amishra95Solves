@@ -1,3 +1,27 @@
+// Correct solution using Priority Queue(Heaps)
+class Solution {
+    public int[] maxSlidingWindow(int[] arr, int k) {
+        int n = arr.length;
+        int[] b = new int[n - k + 1];
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>(
+            (x, y) -> Integer.compare(arr[y], arr[x])
+        );
+
+        for (int i = 0; i < n; i++) {
+            pq.add(i);  // fixed
+
+            while (pq.peek() <= i - k) {
+                pq.poll();
+            }
+
+            if (i >= k - 1) {
+                b[i - k + 1] = arr[pq.peek()];
+            }
+        }
+        return b;
+    }
+}
 // TLE 
 class Solution {
     public int[] maxSlidingWindow(int[] arr, int k) {
